@@ -548,7 +548,9 @@ zi auto has"ansible" for ansible
 	# a dedicated import dir so nothing else from the tool env shadows the venv.
 	# not ARA_*: ara's dynaconf would read any such variable as a setting.
 	local -a site=(${UV_TOOL_DIR}/ara/lib/python3.<->/site-packages(N/))
-	typeset -g _ara_callback_plugins="${site[1]}/ara/plugins/callback"
+	# ara/callback goes first: its ara_strategy_label callback must load before
+	# ara's own to add the run's strategy to ARA_DEFAULT_LABELS.
+	typeset -g _ara_callback_plugins="${XDG_CONFIG_HOME}/ara/callback:${site[1]}/ara/plugins/callback"
 	typeset -g _ara_pythonpath="${XDG_DATA_HOME}/ara/pythonpath"
 	mkdirp "${_ara_pythonpath}"
 	link "${site[1]}/ara" "${_ara_pythonpath}/ara"
