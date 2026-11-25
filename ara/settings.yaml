@@ -12,6 +12,14 @@
 default:
   BASE_DIR: "@format {env[HOME]}/.local/share/ara/server"
   DATABASE_NAME: "@format {env[HOME]}/.local/share/ara/server/ansible.sqlite"
+  # Parallel ansible runs (:parallel, :each) write concurrently; with Django's
+  # SQLite defaults one of them fails with "database is locked" and ara drops
+  # the play. WAL lets readers run during a write, IMMEDIATE takes the write
+  # lock at BEGIN so the busy timeout applies instead of failing on upgrade.
+  DATABASE_OPTIONS:
+    timeout: 30
+    transaction_mode: IMMEDIATE
+    init_command: "PRAGMA journal_mode=WAL;"
   CORS_ORIGIN_WHITELIST:
     - http://127.0.0.1:8100
     - http://localhost:8100
