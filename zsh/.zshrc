@@ -733,6 +733,17 @@ zi auto has"direnv" for direnv/direnv
 zi auto has"docker" for docker
 # endregion
 
+# region dua: interactive disk usage analyzer
+# https://github.com/Byron/dua-cli
+:dua-init() {
+	# scanning File Provider mounts (iCloud, Google Drive, …) is slow and can
+	# trigger downloads; an absolute dir is skipped from any starting point
+	export DUA_IGNORE_DIRS="${HOME}/Library/CloudStorage"
+}
+
+zi auto has"dua" for dua
+# endregion
+
 # region duf: better `df` alternative
 # https://github.com/muesli/duf
 :duf-load() {
