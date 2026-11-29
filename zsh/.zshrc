@@ -624,26 +624,7 @@ zi auto has"bat" for bat
 
 # region claude: AI assistant by Anthropic
 # https://claude.ai
-:claude-init() {
-	local src="${HOME}/Library/Application Support/Claude/claude_desktop_config.json"
-	local dst="${HOME}/.claude/claude_desktop_config.json"
-	[[ -e ${src} ]] && cp "${src}" "${dst}"
-
-	# keep claude's global state file inside the ~/.claude repo; claude writes
-	# through the symlink. move a real file in first, since link's `ln -f` would
-	# otherwise drop the live config
-	[[ -f ${HOME}/.claude.json && ! -L ${HOME}/.claude.json ]] &&
-		mv "${HOME}/.claude.json" "${HOME}/.claude/.claude.json"
-	link "${HOME}/.claude/.claude.json" .claude.json
-}
-
 :claude-load() {
-	# MCP server secrets are 1Password references in untracked ~/.claude/mcp.env, resolved
-	# at launch in the 1Password account named by ~/.claude/mcp.account (kept out of this
-	# public repo); --no-masking keeps stdout a TTY, masking pipes it and claude falls back to --print
-	if [[ -f "${HOME}/.claude/mcp.env" && -f "${HOME}/.claude/mcp.account" ]]; then
-		alias claude='OP_ACCOUNT="$(<"${HOME}/.claude/mcp.account")" op run --no-masking --env-file="${HOME}/.claude/mcp.env" -- claude'
-	fi
 	alias c="claude"
 }
 
