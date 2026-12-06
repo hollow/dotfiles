@@ -2,3 +2,5 @@
 auth0
 gcloud
 git/local
+mc/*
+!mc/skins

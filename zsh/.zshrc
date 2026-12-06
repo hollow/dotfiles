@@ -864,6 +864,16 @@ zi auto has"leaf" for leaf
 zi auto has"less" for less
 # endregion
 
+# region mc: midnight commander
+# https://github.com/catppuccin/mc
+# the skin uses the terminal's ANSI palette, i.e. Ghostty's Catppuccin Mocha
+:mc-init() {
+	export MC_SKIN="${XDG_CONFIG_HOME}/mc/skins/catppuccin.ini"
+}
+
+zi auto has"mc" for mc
+# endregion
+
 # region nomad: workload orchestrator
 # https://github.com/hashicorp/nomad
 :nomad-load() {
