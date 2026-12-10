@@ -101,6 +101,8 @@ brew "ruff"
 brew "rumdl"
 brew "rust"
 brew "sd"
+brew "shellcheck"
+brew "shfmt"
 brew "socat"
 brew "sops"
 brew "speedtest-cli"
@@ -133,7 +135,7 @@ brew "hashicorp/tap/consul", trusted: true
 brew "hashicorp/tap/consul-template", trusted: true
 brew "hashicorp/tap/nomad", trusted: true
 brew "hashicorp/tap/nomad-pack", trusted: true
-brew "hashicorp/tap/terraform", trusted: true
+brew "hashicorp/tap/terraform", pin: true, trusted: true
 brew "hashicorp/tap/terraform-ls", trusted: true
 brew "hashicorp/tap/vault", trusted: true
 brew "supabase/tap/supabase", trusted: true
@@ -144,6 +146,7 @@ cask "alfred"
 cask "android-platform-tools"
 cask "calibre"
 cask "claude"
+cask "elmedia-player"
 cask "font-meslo-lg-nerd-font"
 cask "gcloud-cli"
 cask "ghostty"
@@ -152,7 +155,8 @@ cask "google-drive"
 cask "granola"
 cask "logi-options+"
 cask "okta-advanced-server-access"
-cask "setapp"
+cask "rectangle"
+cask "shottr"
 cask "tailscale-app"
 cask "visual-studio-code"
 cask "whatsapp"
@@ -205,6 +209,7 @@ vscode "ms-vscode.cpptools-extension-pack"
 vscode "ms-vscode.cpptools-themes"
 vscode "ms-vscode.makefile-tools"
 vscode "oven.bun-vscode"
+vscode "owenlamont.ryl"
 vscode "redhat.ansible"
 vscode "redhat.vscode-yaml"
 vscode "repreng.csv"
