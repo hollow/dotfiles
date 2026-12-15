@@ -2,7 +2,8 @@
 emulate -L zsh
 [[ ${TRACE:-0} -eq 1 ]] && set -x
 
-# daily authentication dance: aws sso, gcloud adc, google workspace cli.
+# daily authentication dance: aws sso, gcloud adc, google workspace cli,
+# vault oidc (VAULT_ADDR comes from .zshrc.local).
 # runs all steps by default; pass step names to run a subset.
 
 # gws: --full is a fixed list of workspace scopes without any admin sdk
@@ -24,11 +25,12 @@ local -a gws_scopes=(
 	https://www.googleapis.com/auth/admin.directory.user.readonly
 )
 local -A steps=(
-	#aws    'aws sso login --profile remerge'
+	aws    'aws sso login --profile remerge'
 	gcloud 'gcloud auth login --update-adc'
 	gws    "gws auth login --scopes ${(j:,:)gws_scopes}"
+	vault  'vault login -no-print -method=oidc role=admin'
 )
-local -a order=(aws gcloud gws) failed
+local -a order=(aws gcloud gws vault) failed
 local name
 
 if (( $# )); then

@@ -2,5 +2,6 @@
 auth0
 gcloud
 git/local
+zsh/.zshrc.local
 mc/*
 !mc/skins

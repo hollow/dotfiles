@@ -59,6 +59,9 @@ typeset -TUx FPATH fpath=(
 	${fpath[@]}
 )
 
+# machine-local settings that must not be committed (gitignored)
+[[ -r "${ZDOTDIR}/.zshrc.local" ]] && source "${ZDOTDIR}/.zshrc.local"
+
 # append ZDOTDIR so `git foo` and subprocess lookups can find user scripts,
 # but `command foo` still resolves to system binaries first
 path+=("${ZDOTDIR}")
