@@ -100,6 +100,18 @@
         return 1
     }
 
+    # zi's own has ice only knows command names. check full paths here, as the
+    # `has` function does, and pass only the remaining names on to zi.
+    if [[ ${ZI_ICES[has]} == (|*\;)/* ]] {
+        local ___path
+        for ___path ( ${(M)${(s.;.)ZI_ICES[has]}:#/*} ) {
+            [[ -e ${___path} ]] || return 1
+        }
+        local -a ___names=(${${(s.;.)ZI_ICES[has]}:#/*})
+        ___ices=(${___ices:#(--|)has*})
+        if (( ${#___names} )) { ___ices+=(has"${(j.;.)___names}") }
+    }
+
     # infer handle (id) and remote (teleid) from other ice values
     .zi-any-to-user-plugin "${${1#@}%%(///|//|/)}"
     local ___user="${reply[-2]}" ___plugin="${reply[-1]}"

@@ -335,6 +335,19 @@ link "${HISTFILE}" .zsh_history
 zi auto has"brew" for brew
 # endregion
 
+# region nix: purely functional package manager
+# https://github.com/NixOS/nix
+#
+# /etc/zshrc sources nix-daemon.sh, but the PATH reset at the top drops its
+# entries again, so has needs the full path here (supported by z-a-auto).
+:nix-init() {
+	add path "/nix/var/nix/profiles/default/bin"
+	add path "${HOME}/.nix-profile/bin"
+}
+
+zi auto has"/nix" for nix
+# endregion
+
 # region mise: dev tools, env vars, task runner
 # https://github.com/jdx/mise
 :mise-init() {
@@ -343,6 +356,9 @@ zi auto has"brew" for brew
 
 :mise-load() {
 	local _mise_cmd_not_found
+	# `zre` inherits the old shell's saved PATH, which mise would restore over the
+	# one built above, dropping entries added to this file since.
+	unset __MISE_ORIG_PATH
 	eval "$(mise activate zsh)"
 }
 
