@@ -337,10 +337,6 @@ zi auto has"brew" for brew
 
 # region mise: dev tools, env vars, task runner
 # https://github.com/jdx/mise
-:mise-init() {
-	export MISE_SOPS_AGE_KEY_FILE="${XDG_CONFIG_HOME}/sops/age/keys.txt"
-}
-
 :mise-load() {
 	local _mise_cmd_not_found
 	eval "$(mise activate zsh)"
@@ -930,15 +926,6 @@ zi auto has"psql" for postgresql
 # region rsync: fast incremental file transfer
 # https://rsync.samba.org
 zi auto for OMZP::rsync
-# endregion
-
-# region sops: editor of encrypted files (age, gpg, cloud KMS)
-# https://github.com/getsops/sops
-:sops-init() {
-	export SOPS_AGE_KEY_FILE="${XDG_CONFIG_HOME}/sops/age/keys.txt"
-}
-
-zi auto has"sops" for sops
 # endregion
 
 # region sqlite: database engine

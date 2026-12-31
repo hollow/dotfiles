@@ -256,9 +256,8 @@ On the cloud side, [Terraform](https://developer.hashicorp.com/terraform)
 enabled and usage reporting off, and [PostgreSQL](https://www.postgresql.org)
 adds the client tools and headers to `PATH` for building against libpq.
 
-For secrets, [SOPS](https://github.com/getsops/sops) edits files encrypted
-with age, GPG, or cloud KMS, and [GnuPG](https://gnupg.org/) handles
-encryption and signing. [1Password](https://1password.com) is the password
+For secrets, [GnuPG](https://gnupg.org/) handles encryption and signing.
+[1Password](https://1password.com) is the password
 manager and CLI (`op`) and also provides the SSH agent, which
 [SSH](https://www.openssh.com) is wired to when it's available.
 
