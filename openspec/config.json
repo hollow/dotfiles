@@ -1,0 +1,8 @@
+{
+  "featureFlags": {},
+  "profile": "core",
+  "telemetry": {
+    "enabled": false
+  },
+  "completionTipSeen": true
+}
