@@ -49,6 +49,7 @@
 		"editor.defaultFormatter": "redhat.vscode-yaml"
 	},
 	"claudeCode.hideOnboarding": true,
+	"claudeCode.newLook": true,
 	"editor.codeActionsOnSave": {
 		"source.fixAll.biome": "explicit",
 		"source.fixAll.ruff": "explicit",
