@@ -6,6 +6,9 @@ HashKnownHosts no
 ServerAliveInterval 900
 ServerAliveCountMax 0
 
+# Use 1Password SSH agent
+IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+
 # dev container on the NAS: forward the agent for git signing and onward ssh
 Host xnull.de
     ForwardAgent yes
